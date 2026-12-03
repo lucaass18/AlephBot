@@ -80,7 +80,7 @@ public class ColeçãoDoPostmanTests(ApiFixture fixture) : IClassFixture<ApiFixt
                 http.Request.Method = método;
                 http.Request.Path = caminho;
                 http.Connection.RemoteIpAddress = System.Net.IPAddress.Loopback;
-            })).Response;
+            }, TestContext.Current.CancellationToken)).Response;
 
             Assert.True(
                 resposta.StatusCode is not (404 or 405),

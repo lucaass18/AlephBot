@@ -154,7 +154,8 @@ public class MusicTests
 
         var (resultado, erro) = await Music.BuscarAsync(
             Lavalink(pedidos, TrackLoadResult.CreateEmpty(), TrackLoadResult.CreateSearch([DoSoundCloud])),
-            "never gonna give you up");
+            "never gonna give you up",
+            TestContext.Current.CancellationToken);
 
         Assert.Null(erro);
         Assert.Equal("soundcloud", resultado.Track!.SourceName);
@@ -168,7 +169,8 @@ public class MusicTests
 
         var (resultado, erro) = await Music.BuscarAsync(
             Lavalink(pedidos, QuebradoNoYouTube, TrackLoadResult.CreateSearch([DoSoundCloud])),
-            "never gonna give you up");
+            "never gonna give you up",
+            TestContext.Current.CancellationToken);
 
         Assert.Null(erro);
         Assert.Equal("sc-1", resultado.Track!.Identifier);
@@ -181,7 +183,8 @@ public class MusicTests
 
         var (_, erro) = await Music.BuscarAsync(
             Lavalink(pedidos, QuebradoNoYouTube, TrackLoadResult.CreateEmpty()),
-            "never gonna give you up");
+            "never gonna give you up",
+            TestContext.Current.CancellationToken);
 
         Assert.Contains("This video requires login", erro);
     }
@@ -193,7 +196,8 @@ public class MusicTests
 
         var (resultado, _) = await Music.BuscarAsync(
             Lavalink(pedidos, TrackLoadResult.CreateEmpty(), TrackLoadResult.CreateEmpty()),
-            "never gonna give you up");
+            "never gonna give you up",
+            TestContext.Current.CancellationToken);
 
         Assert.False(resultado.HasMatches);
         Assert.Equal([TrackSearchMode.YouTube, TrackSearchMode.SoundCloud], pedidos);
@@ -207,7 +211,8 @@ public class MusicTests
 
         var (resultado, _) = await Music.BuscarAsync(
             Lavalink(pedidos, TrackLoadResult.CreateSearch([doYouTube]), TrackLoadResult.CreateSearch([DoSoundCloud])),
-            "never gonna give you up");
+            "never gonna give you up",
+            TestContext.Current.CancellationToken);
 
         Assert.Equal("yt-1", resultado.Track!.Identifier);
         Assert.Equal([TrackSearchMode.YouTube], pedidos);
@@ -220,7 +225,8 @@ public class MusicTests
 
         var (_, erro) = await Music.BuscarAsync(
             Lavalink(pedidos, QuebradoNoYouTube, TrackLoadResult.CreateSearch([DoSoundCloud])),
-            "https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            TestContext.Current.CancellationToken);
 
         Assert.NotNull(erro);
         Assert.Equal([TrackSearchMode.None], pedidos);
@@ -233,7 +239,8 @@ public class MusicTests
             (modo, _) => modo == TrackSearchMode.SoundCloud
                 ? throw new HttpRequestException("connection refused")
                 : ValueTask.FromResult(QuebradoNoYouTube),
-            "never gonna give you up");
+            "never gonna give you up",
+            TestContext.Current.CancellationToken);
 
         Assert.Contains("This video requires login", erro);
     }
