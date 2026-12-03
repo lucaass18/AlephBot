@@ -101,7 +101,7 @@ services:
       # as -Dsocks* mandam ele pra internet pelo WARP; yt-cipher e yt-audio ficam de fora,
       # e o maven.lavalink.dev também: o plugin é conferido nele a cada boot, e pelo WARP
       # a conexão às vezes trava até derrubar a subida
-      _JAVA_OPTIONS: "-Xmx1g -DsocksProxyHost=warp -DsocksProxyPort=9091 -DsocksNonProxyHosts=yt-cipher|yt-audio|maven.lavalink.dev|localhost|127.*"
+      _JAVA_OPTIONS: "-Xmx1g -DsocksProxyHost=warp -DsocksProxyPort=9091 -DsocksNonProxyHosts=yt-cipher|yt-audio|maven.lavalink.dev|localhost|127.* -Dhttp.nonProxyHosts=yt-cipher|yt-audio|maven.lavalink.dev|localhost|127.*"
 
       # o token do YouTube não entra aqui: quem entrega é o bot, a cada conexão, pela REST do plugin
 
